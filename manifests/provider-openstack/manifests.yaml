@@ -9284,6 +9284,28 @@ metadata:
 spec:
   selfSigned: {}
 ---
+apiVersion: external-secrets.io/v1
+kind: ExternalSecret
+metadata:
+  name: feywild-cloud-config
+spec:
+  data:
+  - remoteRef:
+      conversionStrategy: Default
+      decodingStrategy: None
+      key: kv/nekropolis/capo-system/feywild-cloud-config
+      metadataPolicy: None
+      nullBytePolicy: Ignore
+      property: clouds_yaml
+    secretKey: clouds.yaml
+  refreshInterval: 1h0m0s
+  refreshPolicy: Periodic
+  secretStoreRef:
+    kind: ClusterSecretStore
+    name: openbao-backend
+  target:
+    name: feywild-cloud-config
+---
 apiVersion: admissionregistration.k8s.io/v1
 kind: ValidatingWebhookConfiguration
 metadata:
