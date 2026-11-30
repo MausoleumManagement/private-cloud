@@ -2,7 +2,7 @@ apiVersion: bootstrap.cluster.x-k8s.io/v1beta2
 kind: KubeadmConfigTemplate
 metadata:
   name: feywild-md-0
-  namespace: default
+  namespace: cluster-api
 spec:
   template:
     spec:
@@ -19,7 +19,7 @@ apiVersion: cluster.x-k8s.io/v1beta2
 kind: Cluster
 metadata:
   name: feywild
-  namespace: default
+  namespace: cluster-api
 spec:
   clusterNetwork:
     pods:
@@ -39,7 +39,7 @@ apiVersion: cluster.x-k8s.io/v1beta2
 kind: MachineDeployment
 metadata:
   name: feywild-md-0
-  namespace: default
+  namespace: cluster-api
 spec:
   clusterName: feywild
   replicas: 3
@@ -64,7 +64,7 @@ apiVersion: controlplane.cluster.x-k8s.io/v1beta2
 kind: KubeadmControlPlane
 metadata:
   name: feywild-control-plane
-  namespace: default
+  namespace: cluster-api
 spec:
   kubeadmConfigSpec:
     clusterConfiguration:
@@ -101,7 +101,7 @@ apiVersion: infrastructure.cluster.x-k8s.io/v1beta2
 kind: OpenStackCluster
 metadata:
   name: feywild
-  namespace: default
+  namespace: cluster-api
 spec:
   apiServer:
     managedLoadBalancer:
@@ -141,7 +141,7 @@ apiVersion: infrastructure.cluster.x-k8s.io/v1beta2
 kind: OpenStackMachineTemplate
 metadata:
   name: feywild-control-plane
-  namespace: default
+  namespace: cluster-api
 spec:
   template:
     spec:
@@ -157,7 +157,7 @@ apiVersion: infrastructure.cluster.x-k8s.io/v1beta2
 kind: OpenStackMachineTemplate
 metadata:
   name: feywild-md-0
-  namespace: default
+  namespace: cluster-api
 spec:
   template:
     spec:
