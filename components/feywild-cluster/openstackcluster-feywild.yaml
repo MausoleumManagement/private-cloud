@@ -3,7 +3,7 @@ apiVersion: infrastructure.cluster.x-k8s.io/v1beta2
 kind: OpenStackCluster
 metadata:
   name: feywild
-  namespace: default
+  namespace: cluster-api
 spec:
   apiServer:
     managedLoadBalancer:

@@ -1,0 +1,9 @@
+namespace: cluster-api
+resources:
+  - cluster-feywild.yaml
+  - kubeadmconfigtemplate-feywild-md-0.yaml
+  - kubeadmcontrolplane-feywild-control-plane.yaml
+  - machinedeployment-feywild-md-0.yaml
+  - openstackcluster-feywild.yaml
+  - openstackmachinetemplate-feywild-control-plane.yaml
+  - openstackmachinetemplate-feywild-md-0.yaml

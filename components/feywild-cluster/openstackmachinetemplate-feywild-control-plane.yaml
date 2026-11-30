@@ -3,7 +3,7 @@ apiVersion: infrastructure.cluster.x-k8s.io/v1beta2
 kind: OpenStackMachineTemplate
 metadata:
   name: feywild-control-plane
-  namespace: default
+  namespace: cluster-api
 spec:
   template:
     spec:

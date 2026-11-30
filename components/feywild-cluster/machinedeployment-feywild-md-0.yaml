@@ -3,7 +3,7 @@ apiVersion: cluster.x-k8s.io/v1beta2
 kind: MachineDeployment
 metadata:
   name: feywild-md-0
-  namespace: default
+  namespace: cluster-api
 spec:
   clusterName: feywild
   replicas: 3

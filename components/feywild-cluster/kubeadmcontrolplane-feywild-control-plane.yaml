@@ -3,7 +3,7 @@ apiVersion: controlplane.cluster.x-k8s.io/v1beta2
 kind: KubeadmControlPlane
 metadata:
   name: feywild-control-plane
-  namespace: default
+  namespace: cluster-api
 spec:
   kubeadmConfigSpec:
     clusterConfiguration:

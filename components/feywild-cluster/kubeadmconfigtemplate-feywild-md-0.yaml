@@ -3,7 +3,7 @@ apiVersion: bootstrap.cluster.x-k8s.io/v1beta2
 kind: KubeadmConfigTemplate
 metadata:
   name: feywild-md-0
-  namespace: default
+  namespace: cluster-api
 spec:
   template:
     spec:
