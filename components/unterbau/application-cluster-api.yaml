@@ -102,6 +102,29 @@ spec:
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
+  name: provider-openstack
+  #this finaliser causes cascading deletion (delete children)
+  finalizers:
+  - resources-finalizer.argocd.argoproj.io
+spec:
+  syncPolicy:
+    automated:
+      enabled: true
+      selfHeal: true
+    syncOptions:
+      - ServerSideApply=true
+  destination:
+    namespace: capo-system
+    server: "https://kubernetes.default.svc"
+  project: unterbau
+  source:
+    path: manifests/provider-openstack
+    repoURL: "https://github.com/MausoleumManagement/private-cloud.git"
+    targetRevision: master
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
   name: provider-capmox
   #this finaliser causes cascading deletion (delete children)
   finalizers:
