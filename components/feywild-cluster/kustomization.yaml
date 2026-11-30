@@ -1,5 +1,6 @@
 namespace: cluster-api
 resources:
+  - externalsecrets.yaml
   - cluster-feywild.yaml
   - kubeadmconfigtemplate-feywild-md-0.yaml
   - kubeadmcontrolplane-feywild-control-plane.yaml
