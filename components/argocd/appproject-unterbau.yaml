@@ -205,6 +205,10 @@ spec:
     kind: ProxmoxCluster
   - group: 'infrastructure.cluster.x-k8s.io'
     kind: ProxmoxMachineTemplate
+  - group: 'infrastructure.cluster.x-k8s.io'
+    kind: OpenStackCluster
+  - group: 'infrastructure.cluster.x-k8s.io'
+    kind: OpenStackMachineTemplate
   - group: 'ipam.cluster.x-k8s.io'
     kind: InClusterIPPool
   - group: 'controlplane.cluster.x-k8s.io'
