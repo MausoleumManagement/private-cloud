@@ -8,4 +8,4 @@ clouds_yaml=$(base64 --wrap 0 clouds.yaml)
 #bao kv put -mount=kv nekropolis/cluster-api/feywild-cluster-credentials clouds_yaml=@<(echo $clouds_yaml) api_cert=@<(echo $api_cert)
 
 
-bao kv put -mount=kv nekropolis/capo-system/feywild-cloud-config clouds_yaml=@<(echo $clouds_yaml) api_cert=@<(echo $api_cert)
+bao kv put -mount=kv nekropolis/cluster-api/feywild-cloud-config clouds_yaml=@<(echo $clouds_yaml) api_cert=@<(echo $api_cert)
