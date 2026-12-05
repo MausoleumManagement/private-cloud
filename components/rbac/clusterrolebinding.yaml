@@ -3,14 +3,11 @@ kind: ClusterRoleBinding
 metadata:
   name: anubispaulista-view-cluster
 subjects:
-# this references our stop-gap SA via its unique name/namespace combo
-- kind: ServiceAccount
+# client-cert auth: cert CN matches this User name
+# (see user-kubeconfig.sh which bakes CN=anubispaulista into the CSR)
+- kind: User
   name: anubispaulista
-  namespace: rbac-admin 
-# this is for later when we actually have some kind of authentication infra
-#- kind: User
-#  name: anubispaulista@nekropolis.irminsul
-#  apiGroup: rbac.authorization.k8s.io
+  apiGroup: rbac.authorization.k8s.io
 roleRef:
   kind: ClusterRole
   # TODO: we will want to aggregate some extra permissions into this default role

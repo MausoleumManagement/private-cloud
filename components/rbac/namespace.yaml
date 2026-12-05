@@ -1,5 +1,4 @@
 # we use this namespace for putting rbac related things that need a namespace
-# e.g. the temporary service accounts we use until we have a proper OIDC setup
 apiVersion: v1
 kind: Namespace
 metadata:

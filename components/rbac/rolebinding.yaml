@@ -4,20 +4,16 @@ metadata:
   name: anubispaulista-admin-vic-wiki
   namespace: vic-wiki
 subjects:
-# this references our stop-gap SA via its unique name/namespace combo
-- kind: ServiceAccount
+# client-cert auth: cert CN matches this User name
+# (see roles/friend-kubeconfig.sh which bakes CN=anubispaulista into the CSR)
+- kind: User
   name: anubispaulista
-  namespace: rbac-admin 
-# this is for later when we actually have some kind of authentication infra
-#- kind: User
-#  name: anubispaulista@nekropolis.irminsul
-#  apiGroup: rbac.authorization.k8s.io
+  apiGroup: rbac.authorization.k8s.io
 roleRef:
-  kind: ClusterRole
   # TODO: we will want to aggregate some extra permissions into this default role
   # for all of our custom resources
-  # until then, this should work however
-  # https://kubernetes.io/docs/reference/access-authn-authz/rbac/#user-facing-roles 
+  kind: ClusterRole
+  # https://kubernetes.io/docs/reference/access-authn-authz/rbac/#user-facing-roles
   # k get clusterrole admin -o yaml
   name: admin
   apiGroup: rbac.authorization.k8s.io
@@ -28,9 +24,9 @@ metadata:
   name: anubispaulista-admin-vic-sandbox
   namespace: vic-sandbox
 subjects:
-- kind: ServiceAccount
+- kind: User
   name: anubispaulista
-  namespace: rbac-admin 
+  apiGroup: rbac.authorization.k8s.io
 roleRef:
   kind: ClusterRole
   name: admin
@@ -42,9 +38,9 @@ metadata:
   name: anubispaulista-admin-vicki-wiki
   namespace: vicki-wiki
 subjects:
-- kind: ServiceAccount
+- kind: User
   name: anubispaulista
-  namespace: rbac-admin 
+  apiGroup: rbac.authorization.k8s.io
 roleRef:
   kind: ClusterRole
   name: admin
@@ -56,9 +52,9 @@ metadata:
   name: anubispaulista-admin-minecraft
   namespace: minecraft
 subjects:
-- kind: ServiceAccount
+- kind: User
   name: anubispaulista
-  namespace: rbac-admin 
+  apiGroup: rbac.authorization.k8s.io
 roleRef:
   kind: ClusterRole
   name: admin
