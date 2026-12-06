@@ -26,6 +26,14 @@ hubble:
     enabled: true
     ingress:
       enabled: false
+  tls:
+    auto:
+      enabled: true
+      method: certmanager
+      certManagerIssuerRef:
+        group: cert-manager.io
+        kind: ClusterIssuer
+        name: local-ca-issuer
 
 # 20260209 - did not seem to work out of the box; SPIRE server was unable to find / create his SQLite DB in his PV
 # not sure whether this is related to a flaw in our storage setup, maybe test again with a different storage class?

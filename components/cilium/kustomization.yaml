@@ -25,7 +25,10 @@ resources:
   - https://raw.githubusercontent.com/kubernetes-sigs/gateway-api/v1.2.0/config/crd/standard/gateway.networking.k8s.io_grpcroutes.yaml
   - https://raw.githubusercontent.com/kubernetes-sigs/gateway-api/v1.2.0/config/crd/experimental/gateway.networking.k8s.io_tlsroutes.yaml
 
-patches:
-  - path: patch-delete-ca-secret.yaml
-  - path: patch-delete-hubble-secret.yaml
-  - path: patch-delete-hubble-relay-client-certs-secret.yaml
+# we use certmanager instead of helm to generate certificates
+# if we go back to helm for whatever reason, these patches get rid of the
+# secret manifests so we don't commit them
+#patches:
+#  - path: patch-delete-ca-secret.yaml
+#  - path: patch-delete-hubble-secret.yaml
+#  - path: patch-delete-hubble-relay-client-certs-secret.yaml
