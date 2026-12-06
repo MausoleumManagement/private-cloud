@@ -99,6 +99,30 @@ kind: Application
 metadata:
   finalizers:
   - resources-finalizer.argocd.argoproj.io
+  name: otterwiki
+  namespace: argocd
+spec:
+  destination:
+    namespace: otterwiki
+    server: https://kubernetes.default.svc
+  project: tand-nippes-kinkerlitzchen-elaborat
+  source:
+    path: manifests/otterwiki
+    repoURL: https://github.com/MausoleumManagement/wikis.git
+    targetRevision: master
+  syncPolicy:
+    automated:
+      enabled: true
+      prune: true
+      selfHeal: true
+    syncOptions:
+    - ServerSideApply=true
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  finalizers:
+  - resources-finalizer.argocd.argoproj.io
   name: wiki-denkarium
   namespace: argocd
 spec:
