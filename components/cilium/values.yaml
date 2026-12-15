@@ -15,6 +15,11 @@
 #  enabled: true
 #  hostNamespaceOnly: true
 
+### BEGIN WIP l2announcement
+l2announcements:
+  enabled: true
+### END WIP l2announcement
+
 hubble:
   enabled: true
   # as per its description, this value is required when using hubble relay
