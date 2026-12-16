@@ -37027,6 +37027,8 @@ spec:
     server: https://kubernetes.default.svc
   - namespace: hello-world
     server: https://kubernetes.default.svc
+  - namespace: hindsight
+    server: https://kubernetes.default.svc
   - namespace: minecraft
     server: https://kubernetes.default.svc
   - namespace: mealie
