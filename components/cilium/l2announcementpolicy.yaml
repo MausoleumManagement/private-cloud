@@ -1,0 +1,19 @@
+apiVersion: "cilium.io/v2alpha1"
+kind: CiliumL2AnnouncementPolicy
+metadata:
+  name: policy1
+spec:
+  serviceSelector:
+    matchLabels:
+      # we want to gradually test this
+      ciliumL2LB: true
+  nodeSelector:
+    # no control plane nodes, they are busy with other stuff
+    matchExpressions:
+      - key: node-role.kubernetes.io/control-plane
+        operator: DoesNotExist
+  interfaces:
+  - '^eth[0-9]+'
+  - '^ens[0-9]+'
+  externalIPs: true
+  loadBalancerIPs: true

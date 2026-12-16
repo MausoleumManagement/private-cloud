@@ -18,6 +18,23 @@
 ### BEGIN WIP l2announcement
 l2announcements:
   enabled: true
+  
+  # i set these a bit higher so we don't end up with too much traffic on our API-Servers
+  leaseduration: 30s
+  leaseRenewDeadline: 15s
+  leaseRetryPeriod: 5s
+
+# cilium managed lbs cause continuous API traffic (heartbeats, leader elections, ...)
+# we want to make sure our API allows the expected volume of traffic and then some (for all the  other stuff going on)
+# https://docs.cilium.io/en/latest/network/l2-announcements/#sizing-client-rate-limit
+# the default of 10 qps is apprently reached  quite quickly
+# i picked a high value just to be sure
+k8sClientRateLimit:
+  # continous api server queries per second
+  qps: 50
+  # higher value  permitted during brief periods
+  burst: 80
+
 ### END WIP l2announcement
 
 hubble:

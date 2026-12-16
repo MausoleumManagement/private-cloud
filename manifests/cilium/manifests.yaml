@@ -12125,10 +12125,14 @@ data:
   ipam: cluster-pool
   ipam-cilium-node-update-rate: 15s
   iptables-random-fully: "false"
+  k8s-client-burst: "80"
+  k8s-client-qps: "50"
   k8s-require-ipv4-pod-cidr: "false"
   k8s-require-ipv6-pod-cidr: "false"
   kube-proxy-replacement: "true"
   kube-proxy-replacement-healthz-bind-address: ""
+  l2-announcements-renew-deadline: 15s
+  l2-announcements-retry-period: 5s
   loadbalancer-l7: envoy
   loadbalancer-l7-algorithm: round_robin
   loadbalancer-l7-ports: ""
@@ -13416,6 +13420,24 @@ spec:
   - key encipherment
   - server auth
   - client auth
+---
+apiVersion: cilium.io/v2alpha1
+kind: CiliumL2AnnouncementPolicy
+metadata:
+  name: policy1
+spec:
+  externalIPs: true
+  interfaces:
+  - ^eth[0-9]+
+  - ^ens[0-9]+
+  loadBalancerIPs: true
+  nodeSelector:
+    matchExpressions:
+    - key: node-role.kubernetes.io/control-plane
+      operator: DoesNotExist
+  serviceSelector:
+    matchLabels:
+      ciliumL2LB: true
 ---
 addressType: IPv4
 apiVersion: discovery.k8s.io/v1

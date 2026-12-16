@@ -12,6 +12,7 @@ helmCharts:
 resources:
   - namespace.yaml
   - ingress-hubble-ui.yaml
+  - l2announcementpolicy.yaml
   # TODO: rework and document these, then use them
   #- ciliumnetworkpolicy.yaml
   #- ciliumclusterwidenetworkpolicy.yaml
