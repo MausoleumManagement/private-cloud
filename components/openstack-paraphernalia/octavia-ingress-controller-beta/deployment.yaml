@@ -1,0 +1,63 @@
+---
+# StatefulSet for the octavia-ingress-controller. The upstream cloud-provider-openstack
+# docs (https://github.com/kubernetes/cloud-provider-openstack/blob/v1.37.1/docs/octavia-ingress-controller/using-octavia-ingress-controller.md)
+# only publish a documentation snippet, so this is slapped together
+# from that snippet. One changes from the docs:
+# The config volume is a Secret (octavia-ingress-controller-config) rather
+# than a ConfigMap, because the config contains an OpenStack password
+# and we handle credentials via external secrets
+# The rest is the same, so the controller's --config flag should still work
+kind: StatefulSet
+apiVersion: apps/v1
+metadata:
+  name: octavia-ingress-controller
+  namespace: kube-system
+  labels:
+    k8s-app: octavia-ingress-controller
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      k8s-app: octavia-ingress-controller
+  serviceName: octavia-ingress-controller
+  template:
+    metadata:
+      labels:
+        k8s-app: octavia-ingress-controller
+    spec:
+      serviceAccountName: octavia-ingress-controller
+      tolerations:
+        - effect: NoSchedule
+          operator: Exists
+        - key: CriticalAddonsOnly
+          operator: Exists
+        - effect: NoExecute
+          operator: Exists
+      hostNetwork: true
+      containers:
+        - name: octavia-ingress-controller
+          image: registry.k8s.io/provider-os/octavia-ingress-controller:v1.37.1
+          imagePullPolicy: IfNotPresent
+          args:
+            - /bin/octavia-ingress-controller
+            - --config=/etc/config/octavia-ingress-controller-config.yaml
+          volumeMounts:
+            - mountPath: /etc/kubernetes
+              name: kubernetes-config
+              readOnly: true
+            - name: ingress-config
+              mountPath: /etc/config
+      volumes:
+        - name: kubernetes-config
+          hostPath:
+            path: /etc/kubernetes
+            type: Directory
+        # ESO-managed Secret materialised from
+        # kv/nekropolis/kube-system/octavia-ingress-controller-config (see
+        # ../../externalsecrets.yaml)
+        - name: ingress-config
+          secret:
+            secretName: octavia-ingress-controller-config
+            items:
+              - key: config
+                path: octavia-ingress-controller-config.yaml

@@ -1,0 +1,53 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+# TODO: we need to get rid of the separate ORC unit of work first, then we can template the ORC here
+# All three components (openstack-cloud-controller-manager, cinder-csi-plugin,
+# octavia-ingress-controller) run in the kube-system namespace, which is created
+# by kubeadm. We therefore don't ship a Namespace resource here.
+namespace: kube-system
+
+resources:
+  # BEGIN OPENSTACK-CLOUD-CONTROLLER-MANAGER
+  # https://github.com/kubernetes/cloud-provider-openstack/tree/v1.37.1/manifests/controller-manager
+  - https://raw.githubusercontent.com/kubernetes/cloud-provider-openstack/v1.37.1/manifests/controller-manager/cloud-controller-manager-roles.yaml
+  - https://raw.githubusercontent.com/kubernetes/cloud-provider-openstack/v1.37.1/manifests/controller-manager/cloud-controller-manager-role-bindings.yaml
+  - https://raw.githubusercontent.com/kubernetes/cloud-provider-openstack/v1.37.1/manifests/controller-manager/openstack-cloud-controller-manager-ds.yaml
+  # END OPENSTACK-CLOUD-CONTROLLER-MANAGER
+  # BEGIN CINDER-CSI-PLUGIN
+  # https://github.com/kubernetes/cloud-provider-openstack/tree/v1.37.1/manifests/cinder-csi-plugin
+  - https://raw.githubusercontent.com/kubernetes/cloud-provider-openstack/v1.37.1/manifests/cinder-csi-plugin/cinder-csi-controllerplugin-rbac.yaml
+  - https://raw.githubusercontent.com/kubernetes/cloud-provider-openstack/v1.37.1/manifests/cinder-csi-plugin/cinder-csi-controllerplugin.yaml
+  # The nodeplugin-direct variant is intended for baremetal Kubernetes nodes;
+  # we don't use that at the moment.
+  #- https://raw.githubusercontent.com/kubernetes/cloud-provider-openstack/v1.37.1/manifests/cinder-csi-plugin/cinder-csi-nodeplugin-direct.yaml
+  - https://raw.githubusercontent.com/kubernetes/cloud-provider-openstack/v1.37.1/manifests/cinder-csi-plugin/cinder-csi-nodeplugin-rbac.yaml
+  - https://raw.githubusercontent.com/kubernetes/cloud-provider-openstack/v1.37.1/manifests/cinder-csi-plugin/cinder-csi-nodeplugin.yaml
+  - https://raw.githubusercontent.com/kubernetes/cloud-provider-openstack/v1.37.1/manifests/cinder-csi-plugin/csi-cinder-driver.yaml
+  # The Secret/cloud-config in csi-secret-cinderplugin.yaml is the upstream-rendered
+  # placeholder. We patch-delete it from the rendered manifest and re-create it via
+  # ExternalSecret from OpenBao (see externalsecrets.yaml + patch-delete-secrets.yaml).
+  - https://raw.githubusercontent.com/kubernetes/cloud-provider-openstack/v1.37.1/manifests/cinder-csi-plugin/csi-secret-cinderplugin.yaml
+  # END CINDER-CSI-PLUGIN
+  # BEGIN OCTAVIA-INGRESS-MANAGER
+  # Upstream does not publish manifests for the octavia-ingress-controller (it's still
+  # beta). ServiceAccount, ClusterRoleBinding and StatefulSet live in the
+  # octavia-ingress-controller-beta/ subdir. The credentials ConfigMap that the
+  # upstream docs recommend has been replaced with an ESO-managed Secret of the
+  # same name so that the password is sourced from OpenBao rather than committed.
+  - octavia-ingress-controller-beta/serviceaccount.yaml
+  - octavia-ingress-controller-beta/deployment.yaml
+  # END OCTAVIA-INGRESS-MANAGER
+  # BEGIN MANILA-CSI-PLUGIN
+  # https://github.com/kubernetes/cloud-provider-openstack/blob/master/docs/manila-csi-plugin/using-manila-csi-plugin.md
+  # not deployed yet
+  # END MANILA-CSI-PLUGIN
+
+  # ExternalSecret resources materialise on-cluster Secrets from OpenBao.
+  - externalsecrets.yaml
+
+patches:
+  # Strip the upstream-rendered placeholder Secret/cloud-config (kube-system)
+  # so the publishable rendered manifest contains no Secret. The real one is
+  # recreated by the cloud-config ExternalSecret.
+  - path: patch-delete-secrets.yaml
