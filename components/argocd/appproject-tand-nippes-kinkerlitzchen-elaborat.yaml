@@ -46,6 +46,7 @@ spec:
   - 'https://github.com/MausoleumManagement/mealie.git'
   - 'https://github.com/MausoleumManagement/minecraft.git'
   - 'https://github.com/MausoleumManagement/wikis.git'
+  - 'https://github.com/MausoleumManagement/hindsight.git'
   # TODO: Currently we are granting permissions to create applications to this appproject, which is not great
   # TODO: This should be separated
   destinations:

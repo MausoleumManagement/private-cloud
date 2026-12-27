@@ -37122,6 +37122,7 @@ spec:
   - https://github.com/MausoleumManagement/mealie.git
   - https://github.com/MausoleumManagement/minecraft.git
   - https://github.com/MausoleumManagement/wikis.git
+  - https://github.com/MausoleumManagement/hindsight.git
 ---
 apiVersion: argoproj.io/v1alpha1
 kind: AppProject
