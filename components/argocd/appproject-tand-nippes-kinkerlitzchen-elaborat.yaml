@@ -105,6 +105,8 @@ spec:
   - group: 'postgresql.cnpg.io'
     kind: Cluster
   - group: 'postgresql.cnpg.io'
+    kind: Database
+  - group: 'postgresql.cnpg.io'
     kind: Backup
   - group: 'postgresql.cnpg.io'
     kind: ScheduledBackup
