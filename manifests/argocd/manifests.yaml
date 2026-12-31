@@ -34771,8 +34771,8 @@ metadata:
     app.kubernetes.io/instance: valkey
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: valkey
-    app.kubernetes.io/version: 9.1.0
-    helm.sh/chart: valkey-0.26.0
+    app.kubernetes.io/version: 9.2.2
+    helm.sh/chart: valkey-0.28.2
   name: valkey
   namespace: argocd
 ---
@@ -34904,8 +34904,8 @@ metadata:
     app.kubernetes.io/instance: valkey
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: valkey
-    app.kubernetes.io/version: 9.1.0
-    helm.sh/chart: valkey-0.26.0
+    app.kubernetes.io/version: 9.2.2
+    helm.sh/chart: valkey-0.28.2
   name: valkey
   namespace: argocd
 spec:
@@ -34926,8 +34926,8 @@ metadata:
     app.kubernetes.io/instance: valkey
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: valkey
-    app.kubernetes.io/version: 9.1.0
-    helm.sh/chart: valkey-0.26.0
+    app.kubernetes.io/version: 9.2.2
+    helm.sh/chart: valkey-0.28.2
   name: valkey-headless
   namespace: argocd
 spec:
@@ -36885,8 +36885,8 @@ metadata:
     app.kubernetes.io/instance: valkey
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: valkey
-    app.kubernetes.io/version: 9.1.0
-    helm.sh/chart: valkey-0.26.0
+    app.kubernetes.io/version: 9.2.2
+    helm.sh/chart: valkey-0.28.2
   name: valkey
   namespace: argocd
 spec:
@@ -36922,7 +36922,7 @@ spec:
             secretKeyRef:
               key: password
               name: valkey
-        image: docker.io/valkey/valkey:9.1.0-alpine3.23@sha256:c9b77919daeba2c02ad954d0c844cc4e7142069d177b89c5fd771f405daf9e02
+        image: docker.io/valkey/valkey:9.2.2-alpine3.25@sha256:63acba13b60aa26caba528dd1db935fc635607daf043cd49f76162187059784c
         imagePullPolicy: Always
         livenessProbe:
           exec:
